@@ -11,7 +11,7 @@ services:
   # 1. Config Server Replica Set (3 Nodes - rs.id: config-rs)
   # ------------------------------------------------------------------
   config1: &config-server-base
-    image: mongo:latest
+    image: mongo:${MONGODB_VERSION}
     networks: [mongonet]
     command: mongod --configsvr --replSet config-rs --port 27017 --bind_ip_all --dbpath /data/db
     restart: always
@@ -41,7 +41,7 @@ services:
   # 2. Shard 1 Replica Set (3 Nodes - rs.id: shard1-rs)
   # ------------------------------------------------------------------
   shard1_1: &shard-server-base
-    image: mongo:latest
+    image: mongo:${MONGODB_VERSION}
     networks: [mongonet]
     command: mongod --shardsvr --replSet shard1-rs --port 27017 --bind_ip_all --dbpath /data/db
     restart: always
@@ -71,7 +71,7 @@ services:
   # 3. Query Router (mongos) - Client Entry Point
   # ------------------------------------------------------------------
   mongos:
-    image: mongo:latest
+    image: mongo:${MONGODB_VERSION}
     container_name: mongo-router
     hostname: mongo-router
     # The mongos points to ALL members of the Config Server Replica Set
@@ -86,7 +86,7 @@ services:
 
 
   init_cluster:
-    image: mongo:latest
+    image: mongo:${MONGODB_VERSION}
     container_name: mongo-init
     networks: [mongonet]
     depends_on:
@@ -221,6 +221,8 @@ services:
       - OFFSET_STORAGE_TOPIC=my_connect_offsets
       - STATUS_STORAGE_TOPIC=my_connect_statuses
     command: /opt/kafka/kafka_connect_run.sh
+    volumes:
+      - ./config/custom-connect-log4j.properties:/opt/kafka/config/connect-log4j.properties:ro,Z
     networks:
       - mongonet
 

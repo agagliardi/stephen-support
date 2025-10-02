@@ -10,6 +10,7 @@
         "collection.include.list": "inventory.mycollection",
         "database.history.kafka.bootstrap.servers" : "kafka:9092",
         "key.converter": "org.apache.kafka.connect.storage.StringConverter",
-        "value.converter": "org.apache.kafka.connect.storage.StringConverter"
+        "value.converter": "org.apache.kafka.connect.storage.StringConverter",
+        "capture.mode": "change_streams"
     }
 }

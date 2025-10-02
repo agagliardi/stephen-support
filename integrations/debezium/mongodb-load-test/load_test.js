@@ -10,7 +10,7 @@
 // --- Configuration ---
 const DB_NAME = "inventory";
 const COLLECTION_NAME = "mycollection";
-const TEST_DURATION_MINUTES = 15; // Primary Stopping Condition
+const TEST_DURATION_MINUTES = 3; // Primary Stopping Condition
 const READ_PERCENTAGE = 60; // 60% Reads
 const WRITE_PERCENTAGE = 30; // 30% Inserts
 const UPDATE_PERCENTAGE = 10; // 10% Updates
